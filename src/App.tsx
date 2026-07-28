@@ -1,57 +1,42 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import logo from './assets/logo.png';
+import redVehicle from './assets/red_vehicle.png';
 import { ContactPage } from './pages/ContactPage';
 import { LandingPage } from './pages/LandingPage';
 import { ReferencesPage } from './pages/ReferencesPage';
-
-type Theme = 'light' | 'dark';
-
-const getInitialTheme = (): Theme => {
-  const savedTheme = window.localStorage.getItem('theme');
-
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    return savedTheme;
-  }
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+import { ServicesPage } from './pages/ServicesPage';
+import { VehiclesPage } from './pages/VehiclesPage';
 
 function App() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
-  };
-
   return (
     <div>
       <header className="site-header">
-          <h1>Template Company</h1>
+        <Link to="/" className="site-header-title-link" aria-label="Go to landing page">
+          <div className="site-header-title-group">
+            <img src={logo} alt="Sinka logo" className="site-header-logo" />
+            <h1>Sinka Földmegmunkálás</h1>
+          </div>
+        </Link>
 
         <nav className="site-nav" aria-label="Primary">
           <NavLink to="/" end className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
-            Home
+            Főoldal
           </NavLink>
-          <NavLink to="/contact" className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
-            Contact
+          <NavLink to="/vehicles" className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
+            Járműveink
+          </NavLink>
+          <NavLink to="/services" className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
+            Szolgáltatásaink
           </NavLink>
           <NavLink to="/references" className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
-            References
+            Referenciák
           </NavLink>
-          <button
-            type="button"
-            className="site-theme-toggle"
-            onClick={toggleTheme}
-            aria-pressed={theme === 'dark'}
-          >
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-          </button>
+          <NavLink to="/contact" className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}>
+            Kapcsolat
+          </NavLink>
         </nav>
+
+        <img src={redVehicle} alt="Red vehicle" className="site-header-asset" />
       </header>
 
       <main className="site-main">
@@ -60,6 +45,8 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/references" element={<ReferencesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/vehicles" element={<VehiclesPage />} />
         </Routes>
       </main>
     </div>
