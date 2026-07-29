@@ -233,7 +233,7 @@ h2 {
 .hero-image-absolute {
   position: absolute;
   right: 0;
-  top: -15vw;
+  top: -18vw;
   display: flex;
   align-items: flex-end;
   pointer-events: none;
@@ -308,4 +308,229 @@ h2 {
   .hero-card {
     padding: var(--space-6);
   }
+}
+
+.custom-shape-divider-bottom-1785348307 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+}
+
+.custom-shape-divider-bottom-1785348307 svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 93px;
+}
+
+.custom-shape-divider-bottom-1785348307 .shape-fill {
+    fill: #FFFFFF;
+}
+
+.services-section {
+  margin-top: 0;
+  background-color: #ffffff;
+  color: var(--text-main);
+  padding: 5rem var(--space-6) 6rem;
+  padding-bottom: 10rem;
+  padding-top:0;
+  margin-bottom: 0;
+}
+
+.services-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.services-container h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 4rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5rem;
+  text-align: left;
+}
+
+.service-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.service-icon-wrapper {
+  margin-bottom: 1.25rem;
+}
+
+.service-svg-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.service-card-item h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 2rem;
+
+}
+
+.service-card-item p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 2;
+  margin: 0;
+  
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.vehicles-section {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.vehicles-section svg {
+  width: 30rem;
+  height: 30rem;
+  fill: #FFFFFF;
+}
+
+.staff-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem;
+}
+
+
+
+
+
+
+.image-card {
+  width: 35rem;
+  height: 35rem;
+  /* Add flexbox to center content inside the mask */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;/* Optional: background color for the card */
+}
+
+.image-card img {
+  /* Let the image scale properly to fit inside the 35rem shape */
+  width: 100%; 
+  height: 100%;
+  object-fit: contain; /* Use 'contain' so the whole vehicle is visible, or 'cover' to fill */
+}
+
+@media (max-width: 1024px) {
+  .vehicles-section {
+    flex-direction: column;
+  }
+}
+
+.custom-shape-divider-top-1785352633 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+}
+
+.custom-shape-divider-top-1785352633 svg {
+    position: relative;
+    display: block;
+    width: calc(168% + 1.3px);
+    height: 363px;
+}
+
+.custom-shape-divider-top-1785352633 .shape-fill {
+    fill: #FFFFFF;
+}
+
+.vehicles-section {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  background-color: #ffffff; 
+  overflow-x: hidden; 
+  width: 100%;
+}
+
+/* Initial hidden states */
+.vehicle-left-hidden {
+  opacity: 0;
+  transform: translateX(-100vw);
+}
+
+.vehicle-right-hidden {
+  opacity: 0;
+  transform: translateX(100vw);
+}
+
+/* Keyframes */
+@keyframes driveInFromLeft {
+  0% {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes driveInFromRight {
+  0% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Animation classes */
+.animate-drive-left {
+  animation: driveInFromLeft 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drive-right {
+  animation: driveInFromRight 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
